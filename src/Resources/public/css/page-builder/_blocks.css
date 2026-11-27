@@ -225,8 +225,6 @@
 
 .pb-block-card:hover {
     border-color: var(--aro-color-primary);
-    transform: translateY(-2px);
-    box-shadow: 0 2px 8px rgba(var(--aro-color-primary-rgb), 0.1);
 }
 
 .pb-block-card-icon {
@@ -347,7 +345,6 @@
 
 .pb-grid-item:hover {
     border-color: var(--aro-color-primary);
-    box-shadow: 0 2px 8px rgba(var(--aro-color-primary-rgb), 0.1);
 }
 
 .pb-grid-item-controls {
@@ -524,7 +521,6 @@
 .pb-grid-alignment-option.active, .pb-grid-alignment-option:hover,
 .pb-grid-width-option.active, .pb-grid-width-option:hover {
     border-color: var(--aro-color-primary);
-    transform: translateY(-2px);
     transition: all 0.2s ease;
 }
 

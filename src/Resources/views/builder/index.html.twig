@@ -65,7 +65,7 @@
 
             <div class="position-sticky top-0 bg-body mb-3 border-bottom" style="z-index: 1020;">
                 <div class="main-content main-content-fullscreen pt-4 pb-3">
-                    <div class="d-flex align-items-center justify-content-between mb-4">
+                    <div class="d-flex align-items-center justify-content-between">
                         <h5 class="mb-2">
                             {% if page and page.title %}
                                 {{ page.title }}
@@ -92,6 +92,10 @@
                         </h5>
                         <div class="ms-auto d-none d-md-flex align-items-center gap-2 form-action-btns">
 
+{# Une page dont la mise en ligne ne relève pas de l'auteur — un footer servi dès qu'il est
+   enregistré, par exemple — vide ce bloc. La sauvegarde n'envoie alors aucun statut, et la page
+   garde le sien. #}
+{% block builder_status %}
                             <div class="form-switch form-status-switch" style="flex:1">
                                 <label class="form-check-label" for="flexSwitchCheckDefault">{% trans %}page.builder.published{% endtrans %}</label>
                                 <input
@@ -104,6 +108,7 @@
                                     data-page-builder-saver-target="paramStatus"
                                     role="switch">
                             </div>
+{% endblock %}
 
                                 {% set pb_locales = page_builder_config.locales ?? [] %}
                                 {% if pb_locales|length > 1 %}

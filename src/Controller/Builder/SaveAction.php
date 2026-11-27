@@ -119,7 +119,9 @@ class SaveAction extends AbstractController
             if (isset($data['slug']) && $data['slug'] !== '') {
                 $page->setSlug($data['slug']);
             }
-            if (isset($data['status'])) {
+            // Sans interrupteur de statut (`builder_status` vidé), le client envoie une chaîne vide :
+            // elle ne vaut pas un statut, et l'écrire laissait la page ni en ligne ni hors ligne.
+            if (\in_array($data['status'] ?? null, [Publishable::STATUS_ONLINE, Publishable::STATUS_OFFLINE], true)) {
                 $page->setStatus($data['status']);
             }
             if (isset($data['metaTitle'])) {
