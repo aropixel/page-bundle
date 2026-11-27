@@ -599,3 +599,25 @@ choose:
 
 Dropping a tab from the bar leaves its pane in the document, simply unreachable — harmless, and it
 keeps the override to the bar itself.
+
+### Templates in a band above the builder
+
+`builder_templates` holds the template card at the bottom of the sidebar's content tab, and
+`builder_band` an empty slot spanning the whole width, above the sidebar and the preview. The bundle's
+own templates are sections appended to the page, so they belong next to the block library. An
+application whose templates are whole documents — picked first, then adjusted — can show them large
+instead:
+
+```twig
+{% block builder_templates %}{% endblock %}
+
+{% block builder_band %}
+    {{ include('admin/page_builder/_template_band.html.twig') }}
+{% endblock %}
+```
+
+### Theming
+
+The builder's chrome — library cards, tabs, section insert buttons — reads the admin's design tokens
+(`--aro-color-primary`, `--aro-color-primary-rgb`, `--aro-color-primary-hover`) rather than a colour of
+its own. An application that rebrands the admin rebrands the builder with it; nothing else to override.

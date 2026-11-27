@@ -27,7 +27,7 @@ export const sliderBlockType = {
                 imgWrapper.style.width = '100px';
                 imgWrapper.style.height = '100px';
                 if (block.selectedIndex === index) {
-                    imgWrapper.style.border = '2px solid #0CABA8';
+                    imgWrapper.style.border = '2px solid var(--aro-color-primary)';
                     imgWrapper.style.boxShadow = '0 0 5px rgba(0,123,255,0.5)';
                 } else {
                     imgWrapper.style.border = '1px solid #ddd';

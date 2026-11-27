@@ -111,14 +111,14 @@
 }
 
 .nav-tabs-line .nav-link:hover {
-    color: #0caba8;
-    background-color: rgba(13, 110, 253, 0.05);
+    color: var(--aro-color-primary);
+    background-color: rgba(var(--aro-color-primary-rgb), 0.05);
 }
 
 .nav-tabs-line .nav-link.active {
-    color: #0caba8;
+    color: var(--aro-color-primary);
     background-color: transparent;
-    border-bottom: 2px solid #0caba8;
+    border-bottom: 2px solid var(--aro-color-primary);
 }
 
 .nav-tabs-line .nav-link i {

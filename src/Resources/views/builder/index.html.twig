@@ -197,6 +197,12 @@
                        à sa prochaine visite d'une liste. #}
                     {{ block('flash_messages', '@AropixelAdmin/base.html.twig') }}
 
+                    {# Pleine largeur, au-dessus de la colonne latérale et de l'aperçu ; vide par
+                       défaut. Une application dont les modèles sont des documents entiers — qu'on
+                       choisit avant d'ajuster — les y présente en grand, après avoir vidé
+                       `builder_templates`. #}
+{% block builder_band %}{% endblock %}
+
                     <div class="row g-3">
                         {# Colonne gauche : Sidebar #}
                         <aside class="position-sticky" style="width: 320px; top: 135px; align-self: start;">
@@ -209,6 +215,40 @@
                                 </div>
                                 <div class="tab-pane pt-0 fade show active" id="nav-library" role="tabpanel" aria-labelledby="nav-library-tab">
                                     {{ include('@AropixelPage/builder/_library.html.twig') }}
+                                    {# Hors de `_library`, qui est inclus et dont aucun bloc ne se
+                                       surcharge : l'application peut ainsi le vider ou le déplacer
+                                       dans `builder_band` sans recopier toute la bibliothèque. #}
+{% block builder_templates %}
+                                    <div class="card card-template">
+
+                                        <div class="px-3 py-2">
+                                            <ul class="nav nav-tabs nav-tabs-line border-0" role="tablist">
+                                                <li class="nav-item">
+                                                    <a class="nav-link px-3 py-2 d-flex align-items-center active"
+                                                       role="tab"
+                                                       data-bs-toggle="tab"
+                                                       aria-controls="nav-template"
+                                                       aria-selected="false"
+                                                       href="#nav-template"
+                                                       id="nav-template-tab">
+                                                        <span style="font-size: 0.875rem;">Templates</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="card-body p-3">
+
+                                            <div class="tab-content">
+
+                                                {{ include('@AropixelPage/builder/_template.html.twig') }}
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+{% endblock %}
                                 </div>
                             </div>
                         </aside>

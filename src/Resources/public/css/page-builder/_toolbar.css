@@ -49,8 +49,8 @@
 
 .pb-toolbar-btn:hover {
     background: #f8f9fa;
-    border-color: #0caba8;
-    color: #0caba8;
+    border-color: var(--aro-color-primary);
+    color: var(--aro-color-primary);
 }
 
 .pb-toolbar-btn--danger:hover {
@@ -147,7 +147,7 @@
     transform: translateX(-50%);
     width: 32px;
     height: 16px;
-    background: #0caba8;
+    background: var(--aro-color-primary);
     color: white;
     border: none;
     border-radius: 4px;
@@ -168,7 +168,7 @@
 }
 
 .pb-section-insert-btn:hover {
-    background: #085a59;
+    background: var(--aro-color-primary-hover);
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
 }
 
