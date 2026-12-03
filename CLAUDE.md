@@ -193,3 +193,11 @@ what an author sees is what the page renders.
 **The bundle ships no colour presets.** It used to offer six hardcoded swatches from another
 project's palette; a colour belongs to the host application, exactly like `title_styles` and
 `button_colors`.
+
+### Stimulus `controller_paths` must keep the application's folder
+
+`prepend()` adds the bundle's `assets/` to `stimulus.controller_paths`. Giving that option any
+value replaces StimulusBundle's default (`%kernel.project_dir%/assets/controllers`), so the
+prepend lists the application's folder again when it exists. Without it, every controller of the
+host application (including Symfony's `csrf_protection`) silently stops being registered.
+Covered by `tests/Unit/DependencyInjection/StimulusControllerPathsTest.php`.
