@@ -12,11 +12,6 @@ services:
       - '../../AropixelPageBundle.php'
       - '../../Resources/'
 
-  aropixel.page.form.factory:
-    class: Aropixel\PageBundle\Form\FormFactory
-    arguments: ['@form.factory']
-    public: true
-
   Aropixel\PageBundle\EventListener\MappedSuperClassListener:
     arguments: ['%aropixel_page.entities%', '@parameter_bag']
     tags:
