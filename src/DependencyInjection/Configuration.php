@@ -16,6 +16,23 @@ use Symfony\Component\Config\Definition\ConfigurationInterface;
  */
 class Configuration implements ConfigurationInterface
 {
+    /**
+     * Inspector settings an application may hide (`page_builder.hidden_settings`). A key names a
+     * whole setting (`column.background`) or one of its choices (`column.background.image`).
+     */
+    public const HIDEABLE_SETTINGS = [
+        'column.link', 'column.link.url', 'column.link.page', 'column.link.fixed',
+        'column.height',
+        'column.border_radius',
+        'column.background', 'column.background.color', 'column.background.image', 'column.background.class',
+        'row.type',
+        'row.slider',
+        'row.reverse_mobile',
+        'section.name',
+        'section.width',
+        'section.background', 'section.background.color', 'section.background.image', 'section.background.class',
+    ];
+
     public function getConfigTreeBuilder(): TreeBuilder
     {
         $treeBuilder = new TreeBuilder('aropixel_page');
@@ -82,6 +99,10 @@ class Configuration implements ConfigurationInterface
                         ->arrayNode('required_blocks')
                             ->info('Block types a page must carry to be saved. Empty (the default) requires none.')
                             ->scalarPrototype()->end()
+                        ->end()
+                        ->arrayNode('hidden_settings')
+                            ->info('Inspector settings authors do not need, hidden from the sidebar. Empty (the default) shows them all. Hiding is presentation only: a value already saved keeps rendering.')
+                            ->enumPrototype()->values(self::HIDEABLE_SETTINGS)->end()
                         ->end()
                         ->scalarNode('custom_css')->defaultNull()->end()
                         ->arrayNode('front_route')

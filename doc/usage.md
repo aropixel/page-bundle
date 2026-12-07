@@ -600,6 +600,25 @@ choose:
 Dropping a tab from the bar leaves its pane in the document, simply unreachable — harmless, and it
 keeps the override to the bar itself.
 
+### Hiding inspector settings
+
+The inspector is built for editorial pages. A narrower page — a footer, say — may not want its
+authors setting a fixed column height, a carousel or an image background. `hidden_settings` hides
+them from the sidebar:
+
+```yaml
+aropixel_page:
+    page_builder:
+        hidden_settings: ['column.height', 'column.background', 'row.slider', 'section.background.image']
+```
+
+A key names a whole setting (`column.background`) or one of its choices (`column.background.image`,
+`column.link.fixed`). The list is closed — see `Configuration::HIDEABLE_SETTINGS` — so a typo fails
+the container build rather than hiding nothing.
+
+Hiding is presentation only: a value already saved keeps rendering, and the payload is not checked
+against the list.
+
 ### Templates in a band above the builder
 
 `builder_templates` holds the template card at the bottom of the sidebar's content tab, and

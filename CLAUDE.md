@@ -115,6 +115,14 @@ Filtering the library (`_library.html.twig`) is presentation. The list is actual
   capture is empty. The capture holds the cards only, **not** the `.row` wrapper — wrapping it would
   make every tab look non-empty.
 
+### `hidden_settings` hides, it does not remove
+
+`_inspector.html.twig` wraps each hideable setting in a container marked `d-none` (and drops the
+`<option>` of a hidden choice). It must not leave the fields out of the DOM: the controller and
+`view/inspector.js` read several targets without a `has…Target` guard, and Stimulus throws on a
+missing one. Adding a hideable setting means a wrapper in the template **and** a key in
+`Configuration::HIDEABLE_SETTINGS`.
+
 ### The admin loads no third-party asset from a CDN
 
 Quill comes from AdminBundle, in one version: `quill.js` and `quill.snow.css` from its layout,
