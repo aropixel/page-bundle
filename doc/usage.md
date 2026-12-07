@@ -616,6 +616,19 @@ instead:
 {% endblock %}
 ```
 
+The band then stands between the tab bar, in the header, and the panes it switches, in the sidebar.
+`builder_sidebar_head`, empty by default, heads the sidebar: move the tab bar there.
+
+```twig
+{% block builder_tabs %}{% endblock %}
+
+{% block builder_sidebar_head %}
+    <ul class="nav nav-tabs tab-underlined" id="myTab" role="tablist">
+        {# … the same links: the panes and the inspector's `#nav-structure-tab` rely on their ids #}
+    </ul>
+{% endblock %}
+```
+
 ### Theming
 
 The builder's chrome — library cards, tabs, section insert buttons — reads the admin's design tokens

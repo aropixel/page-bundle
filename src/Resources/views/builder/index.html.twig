@@ -211,6 +211,10 @@
                     <div class="row g-3">
                         {# Colonne gauche : Sidebar #}
                         <aside class="position-sticky" style="width: 320px; top: 135px; align-self: start;">
+                            {# Vide par défaut : les onglets sont dans l'en-tête. Une application qui
+                               pose un bandeau dans `builder_band` les éloigne de leurs panneaux ; elle
+                               peut alors vider `builder_tabs` et les rendre ici, en tête de colonne. #}
+{% block builder_sidebar_head %}{% endblock %}
                             <div class="tab-content">
                                 <div class="tab-pane pt-0 fade" id="nav-param" role="tabpanel" aria-labelledby="nav-param-tab">
                                     {{ include('@AropixelPage/builder/_param.html.twig') }}
