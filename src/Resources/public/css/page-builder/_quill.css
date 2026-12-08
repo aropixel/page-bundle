@@ -20,3 +20,11 @@
 .pb-block-content-preview.ql-bubble .ql-tooltip {
     min-width: max-content;
 }
+
+/* La bulle déborde sous le texte, sur le bloc suivant. Celui-ci, positionné et venu plus tard dans le
+   DOM, se peignait par-dessus et prenait le survol : la souris quittait l'éditeur en allant vers la
+   bulle, qui se refermait. Elle passe au-dessus des blocs et de leurs boutons de suppression (10),
+   sous la barre d'outils du builder (100). */
+.pb-block-content-preview.ql-bubble .ql-tooltip {
+    z-index: 20;
+}
