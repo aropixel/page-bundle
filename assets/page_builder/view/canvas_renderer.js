@@ -189,7 +189,9 @@ export class CanvasRenderer {
         wrapper.appendChild(inner);
 
         // Ajouter les boutons d'insertion de section
-        this.#renderSectionInsertButtons(wrapper, section.id);
+        if (this.ctx.sectionsManager.canAddSection()) {
+            this.#renderSectionInsertButtons(wrapper, section.id);
+        }
 
         // Ajouter la toolbar de la section
         this.#renderSectionToolbar(wrapper, section.id);
@@ -553,7 +555,10 @@ export class CanvasRenderer {
         const toolbar = this.#createToolbar([
             { icon: '↑', title: t('page.builder.canvas.move_up'), action: () => this.ctx.sectionsManager.moveSectionUp(sectionId) },
             { icon: '↓', title: t('page.builder.canvas.move_down'), action: () => this.ctx.sectionsManager.moveSectionDown(sectionId) },
-            { icon: '⎘', title: t('page.builder.canvas.section.duplicate'), action: () => this.ctx.sectionsManager.duplicateSection(sectionId) },
+            // Dupliquer crée une section : sans place pour elle (`max_sections`), le bouton n'est pas offert.
+            ...(this.ctx.sectionsManager.canAddSection()
+                ? [{ icon: '⎘', title: t('page.builder.canvas.section.duplicate'), action: () => this.ctx.sectionsManager.duplicateSection(sectionId) }]
+                : []),
             { icon: '×', title: t('page.builder.canvas.section.delete'), action: () => {
                     if (confirm(t('page.builder.canvas.section.delete_confirm'))) {
                         this.ctx.sectionsManager.deleteSection(sectionId);

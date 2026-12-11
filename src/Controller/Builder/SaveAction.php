@@ -4,6 +4,7 @@ namespace Aropixel\PageBundle\Controller\Builder;
 
 use Aropixel\AdminBundle\Entity\Publishable;
 use Aropixel\PageBundle\Component\Builder\BlockPolicy;
+use Aropixel\PageBundle\Component\Builder\SectionPolicy;
 use Aropixel\PageBundle\Component\Builder\PageBuilderRendererInterface;
 use Aropixel\PageBundle\Component\Security\PageAccessCheckerInterface;
 use Aropixel\PageBundle\Entity\Page;
@@ -27,6 +28,7 @@ class SaveAction extends AbstractController
         private readonly EntityManagerInterface $entityManager,
         private readonly PageBuilderRendererInterface $renderer,
         private readonly BlockPolicy $blockPolicy,
+        private readonly SectionPolicy $sectionPolicy,
         private readonly EventDispatcherInterface $eventDispatcher,
         #[Autowire('%aropixel_page.page_builder.enabled%')]
         private readonly bool $pageBuilderEnabled = true,
@@ -86,6 +88,19 @@ class SaveAction extends AbstractController
                             : 'Ces blocs sont obligatoires et doivent rester dans la page : %s.',
                         implode(', ', array_map($this->blockLabel(...), $missing)),
                     ),
+                ], Response::HTTP_BAD_REQUEST);
+            }
+
+            // Le builder cesse de proposer une section de plus une fois la limite atteinte ; le
+            // payload, lui, peut en porter autant qu'il veut.
+            if ($this->sectionPolicy->exceedsLimit($data['content'] ?? null)) {
+                $max = (int) $this->sectionPolicy->maxSections();
+
+                return new JsonResponse([
+                    'success' => false,
+                    'error' => 1 === $max
+                        ? 'Cette page ne compte qu’une section : ajoutez des lignes à la section existante.'
+                        : \sprintf('Cette page compte au plus %d sections.', $max),
                 ], Response::HTTP_BAD_REQUEST);
             }
 

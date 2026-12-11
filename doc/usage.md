@@ -334,6 +334,25 @@ it. The block counts wherever it sits, nested rows included.
 
 An empty list — the default — requires nothing. The same scope note as `allowed_blocks` applies.
 
+### Limiting the number of sections
+
+Some pages are one band by nature: a footer is one section, however many rows it holds.
+`max_sections` caps how many sections a page may have:
+
+```yaml
+aropixel_page:
+    page_builder:
+        max_sections: 1
+```
+
+Once the limit is reached, the builder stops offering to add a section — the "Add a section" button,
+the section templates, the insert buttons around a section and "Duplicate" disappear, and come back
+if a section is deleted. A block picked in the library with nothing selected goes into a new row of
+the last section instead. A save whose payload holds more sections is **rejected with a 400**.
+
+`null` — the default — sets no limit; the value must be at least 1. The same scope note as
+`allowed_blocks` applies.
+
 ### Linking to another page
 
 A button block, or a clickable column, can target another page of the site rather than a raw URL. The

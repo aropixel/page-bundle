@@ -8,6 +8,8 @@ export class SectionActions {
     }
 
     addSection() {
+        if (!this.manager.canAddSection()) return null;
+
         const id = Date.now().toString();
         //const defaultPreset = this.manager.columnPresets[1][0]; // 2 colonnes 50/50
 
@@ -33,6 +35,8 @@ export class SectionActions {
     }
 
     addSectionBefore(sectionId) {
+        if (!this.manager.canAddSection()) return null;
+
         const index = this.manager.sections.findIndex((s) => s.id === sectionId);
         if (index === -1) return null;
 
@@ -44,6 +48,8 @@ export class SectionActions {
     }
 
     addSectionAfter(sectionId) {
+        if (!this.manager.canAddSection()) return null;
+
         const index = this.manager.sections.findIndex((s) => s.id === sectionId);
         if (index === -1) return null;
 
@@ -55,6 +61,8 @@ export class SectionActions {
     }
 
     addSectionFromTemplate(templateType) {
+        if (!this.manager.canAddSection()) return null;
+
         const id = Date.now().toString();
 
         const templateStructures = {
@@ -238,6 +246,8 @@ export class SectionActions {
     }
 
     duplicateSection(sectionId) {
+        if (!this.manager.canAddSection()) return null;
+
         const section = this.manager.sections.find((s) => s.id === sectionId);
         if (!section) return null;
 

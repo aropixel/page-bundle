@@ -7,8 +7,13 @@ import { ColumnActions } from './actions/column.js';
 import { BlockActions } from './actions/block.js';
 
 export class SectionsManager {
-    constructor(columnPresets) {
+    /**
+     * @param {object} columnPresets
+     * @param {number|null} maxSections `page_builder.max_sections` : null, pas de limite
+     */
+    constructor(columnPresets, maxSections = null) {
         this.columnPresets = columnPresets;
+        this.maxSections = maxSections;
         this.sections = [];
 
         this.selectedSectionId = null;
@@ -230,6 +235,8 @@ export class SectionsManager {
     // --- Délégation aux actions ---
 
     // Sections
+    /** La page peut-elle recevoir une section de plus ? Toute création de section passe par là. */
+    canAddSection() { return !this.maxSections || this.sections.length < this.maxSections; }
     addSection() { return this.sectionActions.addSection(); }
     addSectionBefore(sectionId) { return this.sectionActions.addSectionBefore(sectionId); }
     addSectionAfter(sectionId) { return this.sectionActions.addSectionAfter(sectionId); }
