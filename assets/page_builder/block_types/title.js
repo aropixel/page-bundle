@@ -24,7 +24,7 @@ export const titleBlockType = {
         const separateur = sizeValue.indexOf('-');
         const tag = separateur === -1 ? sizeValue : sizeValue.slice(0, separateur);
         const classNamesString = separateur === -1 ? '' : sizeValue.slice(separateur + 1);
-        let classNames = classNamesString ? classNamesString.split('_') : [];
+        let classNames = classNamesString ? classNamesString.split('_').filter(Boolean) : [];
         let fontSize = null;
 
         // Si le dernier élément est un nombre, on le traite comme fontSize
