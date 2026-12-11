@@ -115,6 +115,15 @@ Filtering the library (`_library.html.twig`) is presentation. The list is actual
   capture is empty. The capture holds the cards only, **not** the `.row` wrapper — wrapping it would
   make every tab look non-empty.
 
+### `max_sections` goes through `canAddSection()`, and the save enforces it
+
+Every way of creating a section — add button, insert before/after, section template, duplicate, and a
+library block clicked with nothing selected — asks `SectionsManager::canAddSection()` first, and each
+`SectionActions` creator returns `null` when the page is full. **A new way of creating a section must
+do the same.** Elements outside the canvas that create one carry `data-pb-section-adder`, which
+`renderCanvas()` hides at the limit. The browser is not the guarantee: `SaveAction` refuses a payload
+beyond the limit through `SectionPolicy`, like `BlockPolicy` does for block types.
+
 ### `hidden_settings` hides, it does not remove
 
 `_inspector.html.twig` wraps each hideable setting in a container marked `d-none` (and drops the

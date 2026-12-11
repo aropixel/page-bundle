@@ -92,7 +92,7 @@ export default class extends Controller {
         this.currentLocale = this.primaryLocale;
 
         // On initialise le manager pour la langue courante
-        this.sectionsManager = new SectionsManager(this.columnPresets);
+        this.sectionsManager = new SectionsManager(this.columnPresets, this.pageBuilderConfig?.max_sections ?? null);
 
         // CHARGEMENT DU CONTENU INITIAL (BDD)
         if (this.hasInitialContentValue && this.initialContentValue) {
@@ -286,7 +286,7 @@ export default class extends Controller {
      */
     getOrCreateManagerForSync(locale) {
         if (!this.managers[locale]) {
-            const newManager = new SectionsManager(this.columnPresets);
+            const newManager = new SectionsManager(this.columnPresets, this.pageBuilderConfig?.max_sections ?? null);
             if (this.sectionsManager.sections) {
                 const rawSections = JSON.parse(JSON.stringify(this.sectionsManager.sections));
                 newManager.sections = rawSections.map(section => {
@@ -344,7 +344,7 @@ export default class extends Controller {
 
         // 1. Création ou récupération du manager pour la nouvelle langue
         if (!this.managers[newLocale]) {
-            const newManager = new SectionsManager(this.columnPresets);
+            const newManager = new SectionsManager(this.columnPresets, this.pageBuilderConfig?.max_sections ?? null);
 
             // LOGIQUE DE COPIE : "Par défaut même structure"
             // On clone les sections de la langue actuelle vers la nouvelle
@@ -402,6 +402,12 @@ export default class extends Controller {
         } else {
             this.canvasRenderer.render();
         }
+
+        // Ce qui crée une section hors du canvas — bouton « Ajouter une section », modèles de
+        // section — disparaît quand la page a atteint `max_sections`, et revient si une section est
+        // supprimée.
+        const canAdd = this.sectionsManager.canAddSection();
+        this.element.querySelectorAll('[data-pb-section-adder]').forEach((el) => el.classList.toggle('d-none', !canAdd));
     }
 
     // --- Tabs Bibliothèque / Inspecteur ---
@@ -450,7 +456,12 @@ export default class extends Controller {
     // --- Actions liées aux boutons / inputs Stimulus ---
 
     addSection() {
-        this.sectionsManager.addSection();
+        // Limite atteinte (`max_sections`) : le bouton est déjà masqué, rien à faire s'il est atteint
+        // autrement.
+        if (!this.sectionsManager.addSection()) {
+            return;
+        }
+
         this.tabs.activate('inspector');
         this.renderCanvas();
         this.showSectionInspector();
@@ -498,7 +509,9 @@ export default class extends Controller {
         // Si c'est un template, créer une nouvelle section
         if (type === "template") {
             const templateType = event.currentTarget.dataset.templateType;
-            this.sectionsManager.addSectionFromTemplate(templateType);
+            if (!this.sectionsManager.addSectionFromTemplate(templateType)) {
+                return;
+            }
 
             // SYNCHRO TEMPLATE
             if (this.shouldSyncToOthers()) {
@@ -563,13 +576,19 @@ export default class extends Controller {
         let newSection = false;
         let newRow = false;
 
-        if (!sectionId) {
+        if (!sectionId && this.sectionsManager.canAddSection()) {
             this.addSection();
             newSection = true;
 
             sectionId = this.sectionsManager.selectedSectionId;
             columnId = this.sectionsManager.selectedColumnId;
             rowId = this.sectionsManager.selectedRowId;
+        } else if (!sectionId) {
+            // Rien de sélectionné et plus de section possible : le bloc va dans une nouvelle ligne
+            // de la dernière section, plutôt que dans une section que la page ne peut pas avoir.
+            const lastSection = this.sectionsManager.sections[this.sectionsManager.sections.length - 1];
+            this.sectionsManager.selectSection(lastSection.id);
+            sectionId = lastSection.id;
         }
 
         const section = this.sectionsManager.sections.find(s => s.id === sectionId);
