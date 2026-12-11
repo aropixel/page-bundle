@@ -169,6 +169,28 @@ export class InspectorView {
         this.sectionsManager.blockTypes.handleInspectorInput(block, event);
     }
 
+    /**
+     * Les couleurs du contenu de la section. Un champ `color` exige une valeur : sans couleur choisie,
+     * il montre celle que le site applique — la `default` déclarée dans `section_colors`, calculée
+     * dans la section du canvas pour suivre les autres couleurs choisies — et le champ est marqué
+     * comme tel. Appelée aussi après chaque changement de couleur : le canvas se redessine, pas
+     * l'inspecteur.
+     */
+    refreshSectionColors(section) {
+        if (!section) return;
+
+        const colors = this.ctx.pageBuilderConfig?.section_colors || [];
+        const wrapper = this.ctx.element.querySelector(`.pb-page-section[data-section-id="${section.id}"]`);
+
+        this.ctx.sectionColorPickerTargets.forEach((picker) => {
+            const key = picker.dataset.pbColorKey;
+            const chosen = toHexColor(section[`${key}Color`]);
+
+            picker.value = chosen || resolveDefaultColor(colors.find((color) => color.key === key), wrapper) || '#000000';
+            picker.closest('[data-pb-color-field]')?.classList.toggle('pb-color-field--default', !chosen);
+        });
+    }
+
     // --- Helpers ---
 
     #toggleInspectorMode(active) {
@@ -225,12 +247,7 @@ export class InspectorView {
 
         this.#updateSelectOptions('#section-width', section.layout);
 
-        // Couleurs du contenu. Un champ `color` exige une valeur : sans couleur choisie, on affiche
-        // celle que le navigateur calcule pour la section, faute de pouvoir montrer « rien ».
-        this.ctx.sectionColorPickerTargets.forEach((picker) => {
-            const key = picker.dataset.pbColorKey;
-            picker.value = toHexColor(section[`${key}Color`]) || '#000000';
-        });
+        this.refreshSectionColors(section);
 
         // Masquer tous les champs de background d'abord
         if (this.ctx.hasSectionBackgroundClassInputTarget) {
@@ -599,6 +616,40 @@ export class InspectorView {
         // Plus besoin de gérer le highlight manuellement ici, le renderCanvas s'en charge via l'état de sélection
     }
 
+}
+
+/**
+ * La couleur que le site applique quand la section n'en choisit pas, telle que le navigateur la
+ * calcule à l'intérieur de la section : une sonde invisible y reçoit l'expression déclarée — ou,
+ * faute de déclaration, hérite de la section —, puis est retirée. Sans section rendue, rien.
+ */
+function resolveDefaultColor(color, wrapper) {
+    if (!color || !wrapper) {
+        return null;
+    }
+
+    const probe = document.createElement('span');
+    probe.hidden = true;
+    probe.style.color = 'inherit';
+    if (color.default) {
+        probe.style.color = color.default;
+    }
+
+    wrapper.appendChild(probe);
+    const computed = getComputedStyle(probe).color;
+    probe.remove();
+
+    return rgbToHex(computed);
+}
+
+/** `rgb(r, g, b)` ou `rgba(…)` en `#rrggbb` — la transparence n'a pas de place dans un champ `color`. */
+function rgbToHex(rgb) {
+    const match = /^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/.exec(rgb || '');
+    if (!match) {
+        return null;
+    }
+
+    return '#' + match.slice(1, 4).map((channel) => Number(channel).toString(16).padStart(2, '0')).join('');
 }
 
 /**

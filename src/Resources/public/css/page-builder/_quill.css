@@ -6,3 +6,25 @@
 .ql-bubble .ql-tooltip-editor input[type=text] {
     background-color: transparent !important;
 }
+
+/* L'URL d'un lien s'affiche au survol dans un `::before` placé au-dessus de lui. Quill pose
+   `overflow-y: auto` sur `.ql-editor` : pour un lien de la première ligne, cette bulle sortait de
+   l'éditeur et y était coupée. Le bloc grandit avec son texte, il n'a rien à faire défiler. */
+.pb-block-content-preview .ql-editor {
+    overflow: visible;
+}
+
+/* Quill mesure la barre de mise en forme dans son conteneur, puis en fige la largeur. Dans une
+   colonne étroite, les boutons passaient à la ligne et la barre — comme le champ d'URL qui prend sa
+   place en édition — s'étalait sur plusieurs lignes. Elle garde sa largeur naturelle. */
+.pb-block-content-preview.ql-bubble .ql-tooltip {
+    min-width: max-content;
+}
+
+/* La bulle déborde sous le texte, sur le bloc suivant. Celui-ci, positionné et venu plus tard dans le
+   DOM, se peignait par-dessus et prenait le survol : la souris quittait l'éditeur en allant vers la
+   bulle, qui se refermait. Elle passe au-dessus des blocs et de leurs boutons de suppression (10),
+   sous la barre d'outils du builder (100). */
+.pb-block-content-preview.ql-bubble .ql-tooltip {
+    z-index: 20;
+}

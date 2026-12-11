@@ -224,9 +224,7 @@
 }
 
 .pb-block-card:hover {
-    border-color: #0caba8;
-    transform: translateY(-2px);
-    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.1);
+    border-color: var(--aro-color-primary);
 }
 
 .pb-block-card-icon {
@@ -242,15 +240,15 @@
     transition: all 0.2s ease;
 }
 
-.pb-block-card:hover .pb-block-card-icon { background: #0caba833; color: #0caba8; }
+.pb-block-card:hover .pb-block-card-icon { background: rgba(var(--aro-color-primary-rgb), 0.2); color: var(--aro-color-primary); }
 .pb-block-card-label { font-size: 12px; font-weight: 500; color: #334155; line-height: 1.2; }
 
 /* Hover effects on internal lines of block card (Styling only) */
-.pb-block-card:hover .pb-columns-preset-layout-bar { background-color: #0caba826; }
+.pb-block-card:hover .pb-columns-preset-layout-bar { background-color: rgba(var(--aro-color-primary-rgb), 0.15); }
 .pb-block-card:hover .pb-title-line,
 .pb-block-card:hover .pb-text-line,
-.pb-block-card:hover .pb-btn-line { background-color: #0caba8; }
-.pb-block-card:hover .pb-img { color: #0caba8; }
+.pb-block-card:hover .pb-btn-line { background-color: var(--aro-color-primary); }
+.pb-block-card:hover .pb-img { color: var(--aro-color-primary); }
 
 /* Decoration lines in block card */
 .pb-block-card .pb-title-line { height: 6px; background-color: #64748b; opacity: 0.4; width: 30%; border-radius: 2px; margin: auto; }
@@ -271,10 +269,10 @@
     width: 100%;
     padding: 7px;
 }
-.pb-columns-preset:hover, .pb-columns-preset--active { border-color: #0caba8; }
+.pb-columns-preset:hover, .pb-columns-preset--active { border-color: var(--aro-color-primary); }
 .pb-columns-preset-layout { display: flex; flex-wrap: wrap; justify-content: center; height: 30px; }
 .pb-columns-preset .pb-columns-preset-layout { height: auto;}
-.pb-columns-preset-layout-bar { background: #f1f5f9; border: 2px dashed #4ea4bf; margin: 3px; }
+.pb-columns-preset-layout-bar { background: #f1f5f9; border: 2px dashed var(--aro-color-primary); margin: 3px; }
 .pb-columns-editor .pb-columns-preset-layout-bar { margin: 4px; height: 15px }
 .pb-block-card .pb-columns-preset-layout-bar { padding: 7px; border: none; }
 
@@ -299,8 +297,8 @@
 }
 .pb-breakpoint-btn.active {
     background: #fff;
-    color: #0caba8;
-    border: 1px solid #0caba8;
+    color: var(--aro-color-primary);
+    border: 1px solid var(--aro-color-primary);
     /*box-shadow: 0 1px 3px rgba(0,0,0,0.1);*/
 }
 
@@ -346,8 +344,7 @@
 }
 
 .pb-grid-item:hover {
-    border-color: #0caba8;
-    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.1);
+    border-color: var(--aro-color-primary);
 }
 
 .pb-grid-item-controls {
@@ -453,9 +450,9 @@
 }
 
 .pb-grid-add-item:hover {
-    border-color: #0caba8;
-    color: #0caba8;
-    background: rgba(12, 171, 168, 0.2);
+    border-color: var(--aro-color-primary);
+    color: var(--aro-color-primary);
+    background: rgba(var(--aro-color-primary-rgb), 0.2);
 }
 
 /* Inspector - Grid Item Editor */
@@ -517,14 +514,13 @@
 .pb-grid-alignment-option.active .pb-grid-alignment-preview,
 .pb-grid-width-option:hover .pb-grid-width-preview,
 .pb-grid-width-option.active .pb-grid-width-preview {
-    background: rgba(12, 171, 168, 0.2);
+    background: rgba(var(--aro-color-primary-rgb), 0.2);
     transition: all 0.2s ease;
 }
 
 .pb-grid-alignment-option.active, .pb-grid-alignment-option:hover,
 .pb-grid-width-option.active, .pb-grid-width-option:hover {
-    border-color: #0caba8;
-    transform: translateY(-2px);
+    border-color: var(--aro-color-primary);
     transition: all 0.2s ease;
 }
 
@@ -544,13 +540,13 @@
 .pb-grid-alignment-item {
     width: 0.5rem;
     height: 0.5rem;
-    background: #0caba8;
+    background: var(--aro-color-primary);
     border-radius: 0.125rem;
 }
 
 .pb-grid-width-item {
     height: 0.5rem;
-    background: #0caba8;
+    background: var(--aro-color-primary);
     border-radius: 0.125rem;
 }
 
@@ -570,12 +566,12 @@
 }
 
 .pb-grid-alignment-option.active .pb-grid-alignment-label {
-    color: #0caba8;
+    color: var(--aro-color-primary);
 }
 
 #inspectorAccordion .pb-button--ghost.active {
-    border-color: #0caba8;
-    color: #0caba8;
+    border-color: var(--aro-color-primary);
+    color: var(--aro-color-primary);
 }
 
 /* Le séparateur, tel qu'il sera rendu : un filet, pas un encadré. `currentColor` le fait suivre la

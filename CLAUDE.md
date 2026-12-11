@@ -115,6 +115,14 @@ Filtering the library (`_library.html.twig`) is presentation. The list is actual
   capture is empty. The capture holds the cards only, **not** the `.row` wrapper — wrapping it would
   make every tab look non-empty.
 
+### `hidden_settings` hides, it does not remove
+
+`_inspector.html.twig` wraps each hideable setting in a container marked `d-none` (and drops the
+`<option>` of a hidden choice). It must not leave the fields out of the DOM: the controller and
+`view/inspector.js` read several targets without a `has…Target` guard, and Stimulus throws on a
+missing one. Adding a hideable setting means a wrapper in the template **and** a key in
+`Configuration::HIDEABLE_SETTINGS`.
+
 ### The admin loads no third-party asset from a CDN
 
 Quill comes from AdminBundle, in one version: `quill.js` and `quill.snow.css` from its layout,
@@ -189,6 +197,13 @@ something in it.
 `section.linkColor` cannot be — no inline style can target `a` — so it is exposed as
 `--pb-link-color` and the host stylesheet must spend one rule on it. The canvas does the same, so
 what an author sees is what the page renders.
+
+**The inspector shows the colour the page will get, never an arbitrary one.** An empty colour
+writes nothing, and an `<input type="color">` cannot show "nothing": each `section_colors` entry
+may declare `default`, a CSS colour (usually a `var()` the application sets in the canvas), which the
+inspector resolves inside the selected section and marks "site colour"; the reset button only shows
+once a colour is chosen. Without `default`, it shows the section's inherited colour. `default` is
+never written to the page — the site's stylesheet stays the only source of its own defaults.
 
 **The bundle ships no colour presets.** It used to offer six hardcoded swatches from another
 project's palette; a colour belongs to the host application, exactly like `title_styles` and

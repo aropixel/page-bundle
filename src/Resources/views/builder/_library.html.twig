@@ -7,7 +7,7 @@
 
 {% set pb_pane_bloc %}
                     {% if pb_allowed is empty or 'title' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-block-type="title"
@@ -20,7 +20,7 @@
                     </div>
                     {% endif %}
                     {% if pb_allowed is empty or 'text' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-block-type="text"
@@ -33,7 +33,7 @@
                     </div>
                     {% endif %}
                     {% if pb_allowed is empty or 'button' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-block-type="button"
@@ -46,7 +46,7 @@
                     </div>
                     {% endif %}
                     {% if pb_allowed is empty or 'spacer' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-block-type="spacer"
@@ -59,7 +59,7 @@
                     </div>
                     {% endif %}
                     {% if pb_allowed is empty or 'divider' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-block-type="divider"
@@ -72,7 +72,7 @@
                     </div>
                     {% endif %}
                     {% if pb_allowed is empty or 'cta' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button class="pb-block-card"
                                 data-action="click->page-builder#addBlockFromLibrary"
                                 data-block-type="cta">
@@ -84,7 +84,7 @@
                     </div>
                     {% endif %}
                     {% for pb_block in pb_custom_blocks|filter(b => b.category == 'blocs' and (pb_allowed is empty or b.type in pb_allowed)) %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button" class="pb-block-card"
                                 data-block-type="{{ pb_block.type }}"
                                 data-action="click->page-builder#addBlockFromLibrary">
@@ -97,7 +97,7 @@
 
 {% set pb_pane_media %}
                     {% if pb_allowed is empty or 'image' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-block-type="image"
@@ -110,7 +110,7 @@
                     </div>
                     {% endif %}
                     {% if pb_allowed is empty or 'iframe' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-block-type="iframe"
@@ -123,7 +123,7 @@
                     </div>
                     {% endif %}
                     {% if pb_allowed is empty or 'slider' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-block-type="slider"
@@ -136,7 +136,7 @@
                     </div>
                     {% endif %}
                     {% for pb_block in pb_custom_blocks|filter(b => b.category == 'medias' and (pb_allowed is empty or b.type in pb_allowed)) %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button" class="pb-block-card"
                                 data-block-type="{{ pb_block.type }}"
                                 data-action="click->page-builder#addBlockFromLibrary">
@@ -149,7 +149,7 @@
 
 {% set pb_pane_module %}
                     {% if pb_allowed is empty or 'accordion' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-block-type="accordion"
@@ -162,7 +162,7 @@
                     </div>
                     {% endif %}
                     {% if pb_allowed is empty or 'banner' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-block-type="banner"
@@ -174,7 +174,7 @@
                         </button>
                     </div>
                     {% endif %}
-{# <div class="col-4"> #}
+{# <div class="col-6"> #}
 {# <button class="pb-block-card" #}
 {# data-action="click->page-builder#addBlockFromLibrary" #}
 {# data-block-type="nested-row"> #}
@@ -185,7 +185,7 @@
 {# </button> #}
 {# </div> #}
                     {% if pb_allowed is empty or 'grid' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-action="click->page-builder#addBlockFromLibrary"
@@ -198,7 +198,7 @@
                     </div>
                     {% endif %}
                     {% if pb_allowed is empty or 'blog' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-block-type="blog"
@@ -211,7 +211,7 @@
                     </div>
                     {% endif %}
                     {% if pb_allowed is empty or 'countdown' in pb_allowed %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button"
                                 class="pb-block-card"
                                 data-block-type="countdown"
@@ -224,7 +224,7 @@
                     </div>
                     {% endif %}
                     {% for pb_block in pb_custom_blocks|filter(b => b.category == 'modules' and (pb_allowed is empty or b.type in pb_allowed)) %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button" class="pb-block-card"
                                 data-block-type="{{ pb_block.type }}"
                                 data-action="click->page-builder#addBlockFromLibrary">
@@ -237,7 +237,7 @@
 
 {% set pb_pane_custom %}
                     {% for pb_block in pb_custom_blocks|filter(b => b.category == 'custom' and (pb_allowed is empty or b.type in pb_allowed)) %}
-                    <div class="col-4">
+                    <div class="col-6">
                         <button type="button" class="pb-block-card"
                                 data-block-type="{{ pb_block.type }}"
                                 data-action="click->page-builder#addBlockFromLibrary">
@@ -351,33 +351,3 @@
 <button type="button" class="btn btn-primary w-100 mb-3" data-action="click->page-builder#addSection">
     {% trans %}page.builder.add_section{% endtrans %}
 </button>
-
-<div class="card card-template">
-
-    <div class="px-3 py-2">
-        <ul class="nav nav-tabs nav-tabs-line border-0" role="tablist">
-            <li class="nav-item">
-                <a class="nav-link px-3 py-2 d-flex align-items-center active"
-                   role="tab"
-                   data-bs-toggle="tab"
-                   aria-controls="nav-template"
-                   aria-selected="false"
-                   href="#nav-template"
-                   id="nav-template-tab">
-                    <span style="font-size: 0.875rem;">Templates</span>
-                </a>
-            </li>
-        </ul>
-    </div>
-
-    <div class="card-body p-3">
-
-        <div class="tab-content">
-
-            {{ include('@AropixelPage/builder/_template.html.twig') }}
-
-        </div>
-
-    </div>
-
-</div>

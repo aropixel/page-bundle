@@ -39,3 +39,22 @@
     font-size: var(--aro-text-base);
     font-weight: var(--aro-weight-semibold);
 }
+
+/* Les notes d'aide de l'inspecteur : petites, sur plusieurs lignes. Les panneaux de la colonne sont
+ * des `.tab-pane`, auxquels l'admin donne un interlignage fixe de 28px pensé pour de la prose ; sur
+ * un texte de 11px, il espace chaque ligne d'une ligne vide. */
+.pb-inspector-info {
+    line-height: 1.4;
+}
+
+/* Couleurs du contenu de section. Sans couleur choisie, le champ montre celle du site et le dit ; la
+ * réinitialisation n'a alors rien à faire et disparaît. */
+.pb-color-field__default {
+    font-size: 11px;
+    color: var(--bs-secondary-color, #6c757d);
+}
+
+.pb-color-field:not(.pb-color-field--default) .pb-color-field__default,
+.pb-color-field--default .pb-color-field__reset {
+    display: none;
+}
