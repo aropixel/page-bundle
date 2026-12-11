@@ -110,10 +110,16 @@ class AropixelPageExtension extends Extension implements PrependExtensionInterfa
         }
 
         if (isset($bundles['StimulusBundle'])) {
+            // Any value given to controller_paths replaces StimulusBundle's default
+            // (assets/controllers): list the application's folder again, or its
+            // controllers are no longer registered.
+            $controllerPaths = [__DIR__ . '/../../assets'];
+            if (is_dir($container->getParameter('kernel.project_dir') . '/assets/controllers')) {
+                array_unshift($controllerPaths, '%kernel.project_dir%/assets/controllers');
+            }
+
             $container->prependExtensionConfig('stimulus', [
-                'controller_paths' => [
-                    __DIR__ . '/../../assets',
-                ],
+                'controller_paths' => $controllerPaths,
             ]);
         }
 
