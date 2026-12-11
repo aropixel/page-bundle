@@ -46,3 +46,15 @@
 .pb-inspector-info {
     line-height: 1.4;
 }
+
+/* Couleurs du contenu de section. Sans couleur choisie, le champ montre celle du site et le dit ; la
+ * réinitialisation n'a alors rien à faire et disparaît. */
+.pb-color-field__default {
+    font-size: 11px;
+    color: var(--bs-secondary-color, #6c757d);
+}
+
+.pb-color-field:not(.pb-color-field--default) .pb-color-field__default,
+.pb-color-field--default .pb-color-field__reset {
+    display: none;
+}

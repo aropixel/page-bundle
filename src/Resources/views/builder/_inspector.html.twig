@@ -437,9 +437,11 @@
                     {# Couleurs du contenu : un fond libre peut rendre le contenu illisible, il faut
                        pouvoir le suivre. Lesquelles sont offertes vient de `section_colors` — un
                        footer veut le texte, les titres et les liens, une autre page autre chose.
-                       Vides, ce sont les couleurs du thème qui s'appliquent. #}
+                       Vides, ce sont les couleurs du thème qui s'appliquent : le champ montre alors
+                       la couleur que le canvas calcule, marquée « couleur du site », et le bouton de
+                       réinitialisation, sans objet, disparaît. #}
                     {% for pb_color in page_builder_config.section_colors|default([]) %}
-                        <div class="mb-2">
+                        <div class="mb-2 pb-color-field" data-pb-color-field="{{ pb_color.key }}">
                             <label class="form-label pb-label d-block mb-1" for="section-color-{{ pb_color.key }}">{{ pb_color.label|trans }}</label>
                             <div class="d-flex align-items-center gap-2">
                                 <input type="color"
@@ -448,7 +450,8 @@
                                        data-page-builder-target="sectionColorPicker"
                                        data-pb-color-key="{{ pb_color.key }}"
                                        data-action="input->page-builder#updateSectionColor">
-                                <button type="button" class="pb-button pb-button--ghost btn-sm"
+                                <span class="pb-color-field__default">{% trans %}page.builder.inspector.color_default{% endtrans %}</span>
+                                <button type="button" class="pb-button pb-button--ghost btn-sm pb-color-field__reset"
                                         data-pb-color-key="{{ pb_color.key }}"
                                         data-action="click->page-builder#resetSectionColor">{% trans %}page.builder.inspector.color_reset{% endtrans %}</button>
                             </div>

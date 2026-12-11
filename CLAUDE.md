@@ -198,6 +198,13 @@ something in it.
 `--pb-link-color` and the host stylesheet must spend one rule on it. The canvas does the same, so
 what an author sees is what the page renders.
 
+**The inspector shows the colour the page will get, never an arbitrary one.** An empty colour
+writes nothing, and an `<input type="color">` cannot show "nothing": each `section_colors` entry
+may declare `default`, a CSS colour (usually a `var()` the application sets in the canvas), which the
+inspector resolves inside the selected section and marks "site colour"; the reset button only shows
+once a colour is chosen. Without `default`, it shows the section's inherited colour. `default` is
+never written to the page — the site's stylesheet stays the only source of its own defaults.
+
 **The bundle ships no colour presets.** It used to offer six hardcoded swatches from another
 project's palette; a colour belongs to the host application, exactly like `title_styles` and
 `button_colors`.

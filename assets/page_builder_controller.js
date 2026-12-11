@@ -1169,12 +1169,14 @@ export default class extends Controller {
     updateSectionColor(event) {
         this.sectionsManager.updateSectionColor(event.target.dataset.pbColorKey, event.target.value);
         this.renderCanvas();
+        this.inspector.refreshSectionColors(this.sectionsManager.selectedSection);
     }
 
     /** Revenir aux couleurs du thème : un champ `color` ne sait pas rendre « aucune valeur ». */
     resetSectionColor(event) {
         this.sectionsManager.updateSectionColor(event.currentTarget.dataset.pbColorKey, null);
         this.renderCanvas();
+        this.inspector.refreshSectionColors(this.sectionsManager.selectedSection);
     }
 
     updateSectionBackgroundValue(event) {

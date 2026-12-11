@@ -393,6 +393,10 @@
         <source>page.builder.inspector.color_reset</source>
         <target>Standard</target>
       </trans-unit>
+      <trans-unit id="pb_insp_color_default" resname="page.builder.inspector.color_default">
+        <source>page.builder.inspector.color_default</source>
+        <target>Farbe der Website</target>
+      </trans-unit>
       <trans-unit id="pb_insp_bg_type" resname="page.builder.inspector.background_type">
         <source>page.builder.inspector.background_type</source>
         <target>Hintergrundtyp</target>

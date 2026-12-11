@@ -89,6 +89,7 @@ class Configuration implements ConfigurationInterface
                                     ->scalarNode('label')->isRequired()->info('Translation key shown in the inspector.')->end()
                                     ->scalarNode('variable')->isRequired()->info('CSS custom property written on the section, e.g. --pb-link-color.')->end()
                                     ->booleanNode('inherited')->defaultFalse()->info('Also write it as `color`, so the blocks inherit it. One colour at most should do this.')->end()
+                                    ->scalarNode('default')->defaultNull()->info('CSS colour the site applies when none is chosen, e.g. var(--brand-link). Resolved in the canvas to show it in the inspector; never written to the page.')->end()
                                 ->end()
                             ->end()
                         ->end()
