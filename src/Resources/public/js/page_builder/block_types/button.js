@@ -31,7 +31,11 @@ export const btnBlockType = {
         btn.horizontalAlignment = block.horizontalAlignment;
         const horizontalAlignmentClass = 'text-' + block.horizontalAlignment;
         content.classList.add(horizontalAlignmentClass);
-        btn.classList.add(block.class);
+        // Un bouton neuf n'a pas de couleur (`class: ''`) : `classList.add('')` lève une exception, qui
+        // interrompait le rendu de tout le canvas.
+        if (block.class) {
+            btn.classList.add(block.class);
+        }
         //a.onclick="location.href='" + a.url || '#' + "'";
 
         // Empêcher la navigation dans l'éditeur
